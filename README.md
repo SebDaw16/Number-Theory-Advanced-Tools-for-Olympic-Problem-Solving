@@ -1,69 +1,53 @@
 # Number-Theory-Advanced-Tools-for-Olympic-Problem-Solving
 
-Context
+NTATOPS
 
-Number Theory Advanced Tools for Olympic Problem Solving (NTATOPS) is a tool that will help you in certain calculations for your Number Theory Problems. Sometimes there's not enough time to prove your hypothesis in a certain amount of time. This program will make some calculations easier. It won't solve the whole problem but it can help you determining advanced calculations that must be done in few time.
+Contexto
 
-NTATOPS includes:
-1. Determining whether a number is prime or not.
-2. Determining the quadratic reciprocals of a number given a certain module.
-3. Turning a given number into a selected base.
-4. Descomposition of large numbers.
-5. Residue Chinese Theorem given some modular equations.
-6. Providing the gcd and the lcm of the given numbers.
+La teoría de números es una de las áreas más importantes de las matemáticas olímpicas. En la resolución de problemas, especialmente durante un entrenamiento, ya que no sería legal usar NTATOPS en una competencia, es común encontrarse con cálculos que requieren tiempo y atención, como comprobar si un número es primo, encontrar factorizaciones o resolver sistemas de congruencias.
 
-NTATOPS will also provide interesting Number Theory Problems from Previous Olympiads for training. It will also have documents with the definitions of each section of the menu.
+NTATOPS (Number Theory Advanced Tools for Olympic Problem Solving) es un programa desarrollado en Python que reúne distintas herramientas de teoría de números para facilitar este tipo de cálculos.
 
-NTATOPS comes in five different languages: English, Spanish, German, French and Dutch.
+El objetivo del programa no es resolver problemas olímpicos completos, sino ayudar al usuario a realizar operaciones específicas, comprobar resultados y explorar diferentes propiedades numéricas. De esta manera, permite dedicar más tiempo al razonamiento matemático y a la búsqueda de soluciones.
 
-Instructions (Algorithm):
+Descripción del programa
 
-NTATOPS will first ask the user which language prefers to use.
-The options are English, Spanish, German, French and Dutch. 
-The interphase will be in the language selected.
+El programa funciona desde la terminal y cuenta con seis herramientas principales:
 
-NTATOPS will deploy a menu in which there are the 6 tools, a section with interesting Number Theory problems and a section with definitions.
+Primality Test: determina si un número es primo.
 
--If the 6 tools section is chosen. Then, a menu will be deployed in which it includes:
-  -1. Determining whether a number is prime or not:
-    The user will provide a number.
-    NTATOPS will first search the nearest entire square root of the number given.
-    Then it'll try to divide the number given by lower prime numbers.
-    If one of the modular divisions is 0, then it's composite.
-    Else is prime.
-  -2. Determining the quadratic reciprocals of a number given a certain module.
-    The user will provide a number.
-    The user will provide a module.
-    If the number and the module share divisors, then the user should try again.
-    Else, calculate which number should be multiplied by the first number so that the module gives 1.
-    Print number.
-  -3. Turning a given number into a selected base.
-    The user will provide a number.
-    The user will provide a base.
-    NTATOPS will use the Legendre symbol to transform the given number into the required base.
-    Print number.
-  -4. Descomposition of a large number.
-    The user will provide a number.
-    NTATOPS will use all the division properties to find each divisor of the number.
-    NTATOPS will then express the number as its factorial descomposition and print it.
-  -5. Residue Chinese Theorem given some modular equations.
-    The user will provide some modular equations.
-    NTATOPS will use the Residue Chinese Theorem to determine whether it has a solution or not.
-    Print if it has a solution.
-  -6. Providing the gcd and the lcm of the given numbers.
-    The user will choose between two options: gcd or lcm.
-    If the user chooses gcd, NTATOPS will ask for numbers.
-    Then, NTATOPS will descompose the numbers, find the gcd and print it.
-    If the user chooses lcm, NTATOPS will ask for numbers.
-    Then, NTATOPS will search common multiples and print the least one.
+Modular Inverse and Square Roots: realiza cálculos relacionados con inversos modulares y raíces cuadradas modulares.
 
-  -If the section with interesting Number Theory Problems is selected:
-   NTATOPS will provide files of problems coming from previous International Math Olympiad problems, IMO Shortlists and 
-   Alexey Beshenov's problems.
+Base Conversion: convierte números entre diferentes sistemas de numeración.
 
-  -If the section with definitions is selected:
-   NTATOPS will provide files with definitions of certain Number Theory topics like Alexey Beshenov's quadratic reciprocals, Residue Chinese Theorem, divisibility, modules and prime numbers.
+Prime Factorization: descompone un número en sus factores primos.
 
-   In further editions of NTATOPS, it will be included Number Theory Functions such as Tau Function and Phi Function.
+Chinese Remainder Theorem: resuelve sistemas de congruencias mediante el Teorema Chino del Residuo.
+
+GCD and LCM: calcula el máximo común divisor y el mínimo común múltiplo de dos o más números.
+
+Además, NTATOPS cuenta con opciones en diferentes idiomas para facilitar su uso: inglés, español, alemán, francés y neerlandés.
+
+Instrucciones
+
+Para utilizar el programa, es necesario tener Python 3 instalado.
+
+Descargar los archivos del proyecto y ejecutar el archivo principal desde la terminal con:
+
+python NTATOPS-Bahasa-Inggris.py
+
+También se puede abrir el proyecto desde un entorno de desarrollo como Visual Studio Code o Thonny y ejecutar el programa desde ahí.
+
+Al iniciar, aparecerá un menú para seleccionar el idioma. Después, el usuario podrá elegir la herramienta matemática que desea utilizar e introducir los valores solicitados.
+
+Nota: El programa utiliza la biblioteca SymPy, por lo que es necesario instalarla antes de ejecutarlo:
+
+pip install sympy
+
+Agradecimientos
+
+Gracias por utilizar NTATOPS. Espero que estas herramientas sean de ayuda para practicar teoría de números y facilitar la resolución de problemas matemáticos olímpicos. Y gracias a la Olimpiada Mexicana de Matemáticas, ya que los problemas vienen de ahí.
+
+¡Éxito resolviendo problemas!
     
 
