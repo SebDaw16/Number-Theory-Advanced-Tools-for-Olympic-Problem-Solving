@@ -1,45 +1,65 @@
 #NTATOPS English, Inglés, Anglais, Englisch, Engels, bukan/tidak Bahasa Inggris
+"""
+NTATOPS is an interactive Python program designed to support
+students working on number-theory problems, particularly problems
+in mathematical olympiads. It provides a collection of 
+computational tools for exploring common number-theory operations.
+The program is intended to assist calculations and check 
+intermediate results; it does not claim to solve every olympiad 
+problem automatically.
+"""
 import math
 #Download sympy as pip install sympy
 from sympy import gcd, lcm
 
 problems="""
-Problem 1: Determine if there exists a positive integer greater than 1000 such
-that if you remove its first three digits, you get a number that is 1/2016 times
-the original number.
-Problem 2: The positive integer n and the prime p satisfy that p does not divide
-(3n)! but does divide (3n + 1)! + (3n + 2)!. Show that 3 divides p-1.
-Problem 3: Find all the solutions of the following equation, in which p, q, and r
-must be (positive) prime numbers: 2pq=7rq+5q+3p
-Problem 4: How many positive integers divide 20! (20! = 1 x 2 x 3 x ··· x 19 x 20)?
-Problem 5: If a and b are positive integers, prove that 19 divides 11a + 2b if and
-only if 19 divides 18a + 5b.
+Problem 1: Determine if there exists a positive integer greater
+than 1000 such that if you remove its first three digits, you get
+a number that is 1/2016 times the original number.
+Problem 2: The positive integer n and the prime p satisfy that p 
+does not divide (3n)! but does divide (3n + 1)! + (3n + 2)!. Show 
+that 3 divides p-1.
+Problem 3: Find all the solutions of the following equation, in 
+which p, q, and r must be (positive) prime numbers: 2pq=7rq+5q+3p
+Problem 4: How many positive integers divide 20! 
+(20! = 1 x 2 x 3 x ··· x 19 x 20)?
+Problem 5: If a and b are positive integers, prove that 19 divides 
+11a + 2b if and only if 19 divides 18a + 5b.
 """
 
 with open("problemsNT.txt","w", encoding="utf-8") as file1:
     file1.write(problems)
 
 definitions="""
-Prime Number: A prime number is a natural number greater than 1 that has exactly 
-two distinct positive divisors: 1 and itself. Examples: 2, 3, 5, 7, 11,...
-Moduli: In modular arithmetic, two integers are considered congruent modulo n if
-they leave the same remainder when divided by n. Example: 16 and 6 are congruent
-modulo 5.
-Chinese Remainder Theorem: The Chinese Remainder Theorem (CRT) states that if we
-have a system of congruences with pairwise coprime moduli (their greatest common 
-divisor is 1), there exists a unique solution modulo the product of all the moduli.
-Quadratic Reciprocity: It helps determine whether a number has a square root
-modulo a prime without having to test every possible value.
+Prime Number: A prime number is a natural number greater than 1 
+that has exactly two distinct positive divisors: 1 and itself. 
+Examples: 2, 3, 5, 7, 11,...
+Moduli: In modular arithmetic, two integers are considered 
+congruent modulo n if they leave the same remainder when divided 
+by n. Example: 16 and 6 are congruent modulo 5.
+Chinese Remainder Theorem: The Chinese Remainder Theorem (CRT)
+states that if we have a system of congruences with pairwise 
+coprime moduli (their greatest common divisor is 1), there exists
+a unique solution modulo the product of all the moduli.
+Quadratic Reciprocity: It helps determine whether a number has 
+a square root modulo a prime without having to test every possible 
+value.
 """
 
 with open("definitionsNT.txt","w", encoding="utf-8") as file2:
     file2.write(definitions)
 
 """
-1. Determine whether a number is prime or not. We use the square root method to
-check if a number is prime by finding possible divisors while using loops.
-If the number is divisible by any integer from 2 to the square root of the number,
-it is not prime. Otherwise, it is prime.
+1. Determine whether a number is prime or not. We use the square 
+root method to check if a number is prime by finding possible 
+divisors while using loops. If the number is divisible by any 
+integer from 2 to the square root of the number, it is not prime. 
+Otherwise, it is prime.
+Test Cases:
+Input: 16
+Output: Number 16 is not prime
+Input: 13
+Output: Number 13 is prime
 """
 def prime_number_eng(prime1e):
     if prime1e==1:
@@ -52,12 +72,27 @@ def prime_number_eng(prime1e):
                 return
         print(f"Number {prime1e} is prime")
 """
-2. Determining the quadratic reciprocals of a number given a certain module. 
-We use the modular inverse method to find the modular inverse of a number with 
-respect to a given module. Then, we find the quadratic reciprocals by checking 
-which numbers, when squared and taken modulo the module, yield the modular inverse.
-We use lists to store the quadratic reciprocals and print them at the end. 
-If there are no quadratic reciprocals, we print a message indicating that.
+2. Determining the quadratic reciprocals of a number given a 
+certain module. We use the modular inverse method to find the 
+modular inverse of a number with respect to a given module. 
+Then, we find the quadratic reciprocals by checking which 
+numbers, when squared and taken modulo the module, yield the 
+modular inverse. We use lists to store the quadratic reciprocals
+and print them at the end. If there are no quadratic reciprocals,
+we print a message indicating that.
+Test cases:
+Inputs:
+5
+6
+Outputs:
+The modular inverse of 5 module 6 is 5.
+There are no quadratic reciprocals
+Inputs:
+2
+7
+Outputs:
+The modular inverse of 2 module 7 is 4
+Quadratic reciprocals: [2, 5]
 """
 def quadratic_reciprocals_eng(number1e, module1e):
     solutions_eng=[]    
@@ -78,11 +113,21 @@ def quadratic_reciprocals_eng(number1e, module1e):
     else:
         print("There are no quadratic reciprocals.")
 """
-3. Turning a given number into a selected base. 
-We use the division-remainder method to convert a decimal number into a different base.
-We repeatedly divide the number by the base and store the remainders. 
-The remainders, when read in reverse order, give us the representation of the 
-number in the new base.
+3. Turning a given number into a selected base. We use the 
+division-remainder method to convert a decimal number into a 
+different base. We repeatedly divide the number by the base 
+and store the remainders. The remainders, when read in reverse
+order, give us the representation of the number in the new base.
+Inputs:
+36
+5
+Output:
+Number 36 in base 5: 121
+Inputs:
+67
+9
+Output:
+Number 67 in base 9: 74
 """
 def number_to_base_eng(number2e, base1e):
     original_e=number2e
@@ -96,12 +141,21 @@ def number_to_base_eng(number2e, base1e):
         number2e=number2e//base1e
     return print(f"Number {original_e} in base {base1e}: {result1e}")
 """
-4. Descomposition of large numbers. We use the trial division method to 
-find the prime factors of a given number. We start with the smallest prime 
-number (2) and divide the number by it repeatedly until it is no longer
-divisible. We then move to the next prime number and repeat the process 
-until the number is reduced to 1. We store the prime factors in a list 
-and return them as a string, joined by " * ".
+4. Descomposition of large numbers. We use the trial division
+method to find the prime factors of a given number. We start
+with the smallest prime number (2) and divide the number by it
+repeatedly until it is no longer divisible. We then move to 
+the next prime number and repeat the process until the number
+is reduced to 1. We store the prime factors in a list and 
+return them as a string, joined by " * ".
+Input:
+520610
+Output:
+520610=2 * 5 * 79 * 659
+Input:
+2025
+Output:
+2025=3 * 3 * 3 * 3 * 5 * 5
 """
 def descomposition_numbers_eng(number3e):
     factors_e=[]
@@ -115,13 +169,22 @@ def descomposition_numbers_eng(number3e):
     result2e=" * ".join(factors_e )
     return result2e
 """
-5. Chinese Remainder Theorem given some modular equations. We use the 
-Chinese Remainder Theorem to find a solution to a system of modular equations.
-We calculate the product of all moduli and then for each equation, 
-we compute the partial product. We find the modular inverse of the partial 
-product with respect to the modulus of the equation. We then accumulate the
-results and take the final result modulo the product of all moduli to get the 
-solution. We use matrices to store the equations and perform the calculations.
+5. Chinese Remainder Theorem given some modular equations. 
+We use the Chinese Remainder Theorem to find a solution to a 
+system of modular equations. We calculate the product of all 
+moduli and then for each equation, we compute the partial
+product. We find the modular inverse of the partial product 
+with respect to the modulus of the equation. We then 
+accumulate the results and take the final result modulo the 
+product of all moduli to get the solution. We use matrices 
+to store the equations and perform the calculations.
+Inputs:
+2
+3
+3
+5
+Output:
+The solution is: 8
 """
 def chinese_theorem_eng(equations_e):
     M_E=1
@@ -140,12 +203,20 @@ def chinese_theorem_eng(equations_e):
         x=x+a_E*M_k*inverse2e
     return x%M_E
 """
-6. Providing the gcd and the lcm of the given numbers. We use the 
-built-in functions from the sympy library to calculate the greatest common 
-divisor (gcd) and least common multiple (lcm) of two numbers.
-The gcd is the largest positive integer that divides both numbers without leaving a remainder,
-while the lcm is the smallest positive integer that is divisible by both numbers.
-We print the results in a formatted manner.
+6. Providing the gcd and the lcm of the given numbers. 
+We use the built-in functions from the sympy library to 
+calculate the greatest common divisor (gcd) and least 
+common multiple (lcm) of two numbers. The gcd is the 
+largest positive integer that divides both numbers without 
+leaving a remainder, while the lcm is the smallest positive 
+integer that is divisible by both numbers. We print the 
+results in a formatted manner.
+Inputs:
+6
+8
+Outputs:
+gcd(6, 8)=2
+lcm(6, 8)=24
 """
 def gcd_and_lcm_eng(number4e, number5e):
     print(f"gcd({number4e}, {number5e})={gcd(number4e, number5e)}")
