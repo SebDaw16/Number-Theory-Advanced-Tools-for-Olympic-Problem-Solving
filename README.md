@@ -34,7 +34,7 @@ Para utilizar el programa, es necesario tener Python 3 instalado.
 
 Descargar los archivos del proyecto y ejecutar el archivo principal desde la terminal con:
 
-python NTATOPS-Bahasa-Inggris.py
+python Number-Theory-Advanced-Tools-for-Olympic-Problem-Solving.py
 
 También se puede abrir el proyecto desde un entorno de desarrollo como Visual Studio Code o Thonny y ejecutar el programa desde ahí.
 
